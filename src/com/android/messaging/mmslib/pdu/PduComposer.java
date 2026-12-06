@@ -28,6 +28,7 @@ import android.support.v7.mms.pdu.PduHeaders;
 import android.support.v7.mms.pdu.PduPart;
 import android.support.v7.mms.pdu.SendReq;
 import android.text.TextUtils;
+import android.util.Log;
 
 import androidx.collection.SimpleArrayMap;
 
@@ -38,6 +39,7 @@ import java.io.InputStream;
 import java.util.Arrays;
 
 public class PduComposer {
+    private static final String TAG = "PduComposer";
     /**
      * Address type.
      */
@@ -957,7 +959,7 @@ public class PduComposer {
             appendOctet(PduPart.P_CT_MR_TYPE);
             appendTextString(part.getContentType());
         } catch (final ArrayIndexOutOfBoundsException e) {
-            e.printStackTrace();
+            Log.e(TAG, "Unexpected error when composing multipart PDU", e);
         }
 
         final int ctLength = ctStart.getLength();

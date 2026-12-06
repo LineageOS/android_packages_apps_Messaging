@@ -73,10 +73,15 @@ public class MmsSmsUtils {
      * name-addr       =       [display-name] angle-addr
      * angle-addr      =       [CFWS] "<" addr-spec ">" [CFWS]
      */
+    private static final int MAX_EMAIL_ADDRESS_LENGTH = 512;
+
     public static final Pattern NAME_ADDR_EMAIL_PATTERN =
-            Pattern.compile("\\s*(\"[^\"]*\"|[^<>\"]+)\\s*<([^<>]+)>\\s*");
+            Pattern.compile("\\s*+(\"[^\"]*+\"|[^<>\"]++)\\s*+<([^<>]++)>\\s*+");
 
     public static String extractAddrSpec(final String address) {
+        if (address == null || address.length() > MAX_EMAIL_ADDRESS_LENGTH) {
+            return address;
+        }
         final Matcher match = NAME_ADDR_EMAIL_PATTERN.matcher(address);
 
         if (match.matches()) {
